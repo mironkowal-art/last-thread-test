@@ -1,1 +1,8 @@
-{"base": 8, "build": 800, "name": "0.8", "pack": ""}
+{
+ "base": 8,
+ "build": 801,
+ "name": "0.8.1",
+ "pack": "update-801.pck",
+ "size": 322700,
+ "sha256": "e1a3c2b4e56dae8125ea199c1976831b93a27db008058973d18a137c12dd5101"
+}
