@@ -1,8 +1,8 @@
 {
  "base": 9,
- "build": 928,
- "name": "0.9.28",
- "pack": "update-928.pck",
- "size": 2210248,
- "sha256": "5ac97581aa15adf8f7bcd409f70f0525ad26012d81491a55abdcaf4a39afd701"
+ "build": 929,
+ "name": "0.9.29",
+ "pack": "update-929.pck",
+ "size": 15498544,
+ "sha256": "0da3330c0e544caeb87031b710536c660377e1900e69be6f63bfb910768b3ff5"
 }
