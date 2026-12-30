@@ -1,8 +1,8 @@
 {
  "base": 9,
- "build": 906,
- "name": "0.9.6",
- "pack": "update-906.pck",
- "size": 449836,
- "sha256": "f520d7f5d4f1c3595e9a6f04d358a0be8a3891a5dc1009fc785caed8c829523a"
+ "build": 907,
+ "name": "0.9.7",
+ "pack": "update-907.pck",
+ "size": 486960,
+ "sha256": "6ecce3b35a852fa93de1e52792d7547cc5211b6f7a6d541711f8a3e2b53c3045"
 }
