@@ -1,8 +1,8 @@
 {
  "base": 9,
- "build": 911,
- "name": "0.9.11",
- "pack": "update-911.pck",
- "size": 625140,
- "sha256": "4249e1aac07ab8226caa0fa426f6d94c47bc9d8278273e6e6428565880aaf2ba"
+ "build": 912,
+ "name": "0.9.12",
+ "pack": "update-912.pck",
+ "size": 649576,
+ "sha256": "78d8dc870a51861cce25a1d3d995c3b9f476a5e5e433399d1ae8ec7024147b30"
 }
