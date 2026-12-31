@@ -1,8 +1,8 @@
 {
  "base": 9,
- "build": 947,
- "name": "0.9.47",
- "pack": "update-947.pck",
- "size": 30815696,
- "sha256": "55761af08cda012fd08f4ab6ae75fdf3f928f9a4eb32a5a3f6387dda01757b1b"
+ "build": 1000,
+ "name": "1.0 Beta",
+ "pack": "update-1000.pck",
+ "size": 32236048,
+ "sha256": "9d4bd499619f401b3e38f57db8ce9a44748524f0e796d9e4fcf9a94e983b3b91"
 }
