@@ -1,8 +1,8 @@
 {
  "base": 11,
- "build": 944,
- "name": "0.9.44",
- "pack": "update-944-11.pck",
- "size": 3276532,
- "sha256": "b629296c3268f6cdb9d8a899fcc50c03f82e9b0dd0e49b9de2e2d3c3977ea70f"
+ "build": 945,
+ "name": "0.9.45",
+ "pack": "update-945-11.pck",
+ "size": 4608156,
+ "sha256": "79e38f546e1cd253621637e2c98dbf38fb6bc397d05138dded1ce10b417c243f"
 }
