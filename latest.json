@@ -1,8 +1,8 @@
 {
  "base": 9,
- "build": 937,
- "name": "0.9.37",
- "pack": "update-937.pck",
- "size": 16158592,
- "sha256": "bf9530abb44964aa6c5aa8177f4b5e19e3ac239908b573bf6430fb54f5247170"
+ "build": 938,
+ "name": "0.9.38",
+ "pack": "update-938.pck",
+ "size": 27764068,
+ "sha256": "4311b9701b3247a3df8beceb58631f6f017f06924f4b0f25179a7807955fa558"
 }
