@@ -1,8 +1,8 @@
 {
  "base": 9,
- "build": 945,
- "name": "0.9.45",
- "pack": "update-945.pck",
- "size": 30793736,
- "sha256": "97bdf35cfa64682730bed9af30aee161ba383fca73f1a691623ad69a814f2133"
+ "build": 946,
+ "name": "0.9.46",
+ "pack": "update-946.pck",
+ "size": 30803836,
+ "sha256": "ddae8e0f263bd111324a5089e20dbd2cab7639a91f3483d2a6bc8b4af9c546d6"
 }
