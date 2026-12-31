@@ -1,8 +1,8 @@
 {
  "base": 10,
- "build": 936,
- "name": "0.9.36",
- "pack": "update-936-10.pck",
- "size": 393036,
- "sha256": "7c8a73b0590833ef4fda14a3d4a82b2c7fcdb1666e116f51e022337211cb8519"
+ "build": 937,
+ "name": "0.9.37",
+ "pack": "update-937-10.pck",
+ "size": 742932,
+ "sha256": "70f9f706d9917dfadc538989ec776e15cd9620d50e097e16f82f79c257e52043"
 }
