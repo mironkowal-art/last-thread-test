@@ -1,8 +1,8 @@
 {
  "base": 12,
- "build": 1003,
- "name": "1.0 Beta 4",
- "pack": "update-1003-12.pck",
- "size": 7452560,
- "sha256": "dc627c712ad51f593f90bc89d803159ead0f496304cf5de4ad348581542b5b07"
+ "build": 1004,
+ "name": "1.0 Beta 5",
+ "pack": "update-1004-12.pck",
+ "size": 7485388,
+ "sha256": "f8f1eed98d920269f16beca62ed3e2b6562f7b8d96e9f3b53a748fbccf9cfc02"
 }
