@@ -1,8 +1,8 @@
 {
  "base": 9,
- "build": 1011,
- "name": "1.0 Beta 12",
- "pack": "update-1011.pck",
- "size": 41406276,
- "sha256": "d5dd0a237fc869f4c64cc15c667d877cff9b1193e6266fa2698820e78fde2957"
+ "build": 1012,
+ "name": "1.0 Beta 13",
+ "pack": "update-1012.pck",
+ "size": 46504412,
+ "sha256": "7dc54b75019e2daf7606b80097349b131a8fedee4b47ed6bebdaabae452ac1ed"
 }
