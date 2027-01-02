@@ -10,10 +10,12 @@ canvas{display:block;outline:none}
 #s{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;background:#0a0809;color:#ecca8c;font:17px/1.45 Georgia,serif;text-align:center;padding:24px;box-sizing:border-box}
 #s img{mix-blend-mode:lighten;width:min(72vw,320px)}#b{width:min(64vw,280px);height:6px;border-radius:3px;background:#3a2f26;overflow:hidden}#b i{display:block;height:100%;width:0;background:#c22b36}
 #n{min-height:3em;max-width:320px}
+#t{position:fixed;left:50%;bottom:14%;transform:translateX(-50%);padding:13px 22px;border-radius:24px;background:#203a55;color:#fff;font:600 17px system-ui,sans-serif;white-space:nowrap;pointer-events:none;display:none}
 </style></head><body><canvas id="canvas"></canvas>
 <div id="s"><img src="logo.webp" alt="The Last Thread"><div id="b"><i></i></div><div id="n">Loading the game</div></div>
+<div id="t"></div>
 <script src="index.js"></script><script>
-const LT = {"build": 1008, "core": [{"f": "p/core-0.bin", "n": 47185920}, {"f": "p/core-1.bin", "n": 47185920}, {"f": "p/core-2.bin", "n": 41381452}], "lands": {"kujawy": [{"f": "p/kujawy-0.bin", "n": 11271116}], "lodz": [{"f": "p/lodz-0.bin", "n": 12749028}], "malopolska": [{"f": "p/malopolska-0.bin", "n": 14807808}], "mazowsze": [{"f": "p/mazowsze-0.bin", "n": 13980368}], "podkarpacie": [{"f": "p/podkarpacie-0.bin", "n": 11582576}], "pomorze": [{"f": "p/pomorze-0.bin", "n": 10690604}], "slask": [{"f": "p/slask-0.bin", "n": 11882988}], "tatry": [{"f": "p/tatry-0.bin", "n": 10075788}]}, "wasm": 32012415};
+const LT = {"build": 1011, "core": [{"f": "p/core-0.bin", "n": 20971520}, {"f": "p/core-1.bin", "n": 20971520}, {"f": "p/core-2.bin", "n": 18406896}], "rest": [{"f": "p/rest-0.bin", "n": 20971520}, {"f": "p/rest-1.bin", "n": 20971520}, {"f": "p/rest-2.bin", "n": 20971520}, {"f": "p/rest-3.bin", "n": 4791200}], "lands": {"kujawy": [{"f": "p/kujawy-0.bin", "n": 11271116}], "lodz": [{"f": "p/lodz-0.bin", "n": 12749028}], "malopolska": [{"f": "p/malopolska-0.bin", "n": 14807808}], "mazowsze": [{"f": "p/mazowsze-0.bin", "n": 13980368}], "podkarpacie": [{"f": "p/podkarpacie-0.bin", "n": 11582576}], "pomorze": [{"f": "p/pomorze-0.bin", "n": 10690604}], "slask": [{"f": "p/slask-0.bin", "n": 11882988}], "tatry": [{"f": "p/tatry-0.bin", "n": 10075788}]}, "wasm": 32012415};
 const $ = id => document.getElementById(id), bar = document.querySelector('#b i');
 const fail = t => { $('b').style.display = 'none'; $('n').textContent = t; $('s').style.display = 'flex'; };
 let boot = true;
@@ -31,15 +33,20 @@ async function part(p, got) {
       return out;
     } catch (e) { got(-n); if (t >= 3) throw e; await new Promise(k => setTimeout(k, 800 * (t + 1))); } }
 }
-async function whole(list, share) {
-  const all = list.reduce((a, p) => a + p.n, 0); let have = 0, at = 0; const out = new Uint8Array(all);
-  for (const p of list) { const b = await part(p, k => { have += k; share(have / all); }); out.set(b, at); at += b.length; }
-  return out;
+async function whole(list, share) {   // three parts at a time
+  const all = list.reduce((a, p) => a + p.n, 0); let have = 0, at = 0, next = 0; const out = new Uint8Array(all);
+  const jobs = list.map(p => { const o = at; at += p.n; return [p, o]; });
+  const one = async () => { while (next < jobs.length) { const [p, o] = jobs[next++]; out.set(await part(p, k => { have += k; share(have / all); }), o); } };
+  await Promise.all([one(), one(), one()]); return out;
 }
 // The game asks for a land: ltState 0 = loading, 1 = there, 2 = did not work
 window.ltState = 1; window.ltShare = 0; let engine;
 window.ltLand = id => { window.ltState = 0; window.ltShare = 0;
   whole(LT.lands[id], s => { window.ltShare = s; }).then(b => { engine.copyToFS('/tmp/land.pck', b); window.ltState = 1; }).catch(() => { window.ltState = 2; }); };
+// Heroes and creatures the lessons do not need: ltRest 0 = loading, 1 = there, 2 = did not work
+window.ltNote = t => { $('t').textContent = t; $('t').style.display = t ? 'block' : 'none'; };   // words over the game while it waits for files
+window.ltRest = 0; window.ltRestShare = 0;
+window.ltMore = () => { window.ltRest = 0; whole(LT.rest, s => { window.ltRestShare = s; }).then(b => { engine.copyToFS('/tmp/rest.pck', b); window.ltRest = 1; }).catch(() => { window.ltRest = 2; }); };
 (async () => {
   const miss = Engine.getMissingFeatures({ threads: false });
   if (miss.length) return fail('This browser is too old for the game. Please update your phone.');
@@ -51,7 +58,7 @@ window.ltLand = id => { window.ltState = 0; window.ltShare = 0;
     engine = new Engine({ args: ['--main-pack', 'index.pck'].concat(LT.args || []), canvasResizePolicy: 2, executable: 'index', focusCanvas: true, gdextensionLibs: [], fileSizes: { 'index.wasm': LT.wasm },
       onExit: () => { if (!boot) fail('The game has stopped. Reload the page to go on.'); } });
     await engine.init('index'); await engine.preloadFile(pack.buffer, 'index.pck'); pack = null;
-    await engine.start({}); boot = false; $('s').style.display = 'none';
+    await engine.start({}); boot = false; $('s').style.display = 'none'; window.ltMore();
   } catch (e) { console.error(e); fail('The game could not be loaded. Check the connection and reload the page.'); }
 })();
 $('canvas').addEventListener('webglcontextlost', () => fail('The phone ran out of memory. Your game is saved: reload the page to go on.'));
